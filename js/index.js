@@ -17,7 +17,10 @@ loadingPageDuration = 3000,
 navbar = document.querySelector("nav.my-navbar"),
 currentPopupSectionMeals = [],
 currentPopupMealIndex = 0,
-cart = JSON.parse(localStorage.getItem("deliciCart")) || [];
+cart = JSON.parse(localStorage.getItem("deliciCart")) || [],
+contactForm = document.querySelector("#Contact form"),
+contactResetBtn = contactForm.querySelector(".reset-btn"),
+contactInputs = contactForm.querySelectorAll(".contact-input");
 
 
 document.addEventListener('DOMContentLoaded', function () {
@@ -202,3 +205,124 @@ if (cancelSearchIcon) {
         }
     });
 }
+
+
+contactInputs.forEach(input => {
+    input.addEventListener("input", () => {
+        if (input.name === "email") {
+            input.classList.remove("is-invalid");
+            let errorMsg = input.nextElementSibling;
+            if (errorMsg) errorMsg.classList.add("d-none");
+            toggleContactResetButton();
+        } else {
+            validateContactInput(input);
+            toggleContactResetButton();
+        }
+    });
+
+    input.addEventListener("blur", () => {
+        validateContactInput(input);
+        toggleContactResetButton();
+    });
+});
+
+contactForm.addEventListener("submit", function (e) {
+    e.preventDefault();
+    let isFormValid = true;
+
+    contactInputs.forEach(input => {
+        if (!validateContactInput(input)) {
+            isFormValid = false;
+        }
+    });
+
+    toggleContactResetButton();
+
+    if (isFormValid) {
+        let savedMessages = JSON.parse(localStorage.getItem("deliciMessages")) || [];
+        savedMessages.push({
+            name: contactForm.querySelector('[name="name"]').value.trim(),
+            email: contactForm.querySelector('[name="email"]').value.trim(),
+            message: contactForm.querySelector('[name="message"]').value.trim(),
+            date: new Date().toLocaleString()
+        });
+        localStorage.setItem("deliciMessages", JSON.stringify(savedMessages));
+        resetContactForm();
+        openPopup("successContact");
+    }
+});
+
+
+document.addEventListener("keydown", function (e) {
+    let activePopup = document.querySelector(".popup.active");
+
+    if (e.key === "Escape" && activePopup) {
+        activePopup.classList.remove("active");
+        return;
+    }
+
+    if (activePopup && activePopup.dataset.popup === "mealDetails") {
+        if (e.key === "ArrowRight") {
+            changePopupMeal(1);
+        } else if (e.key === "ArrowLeft") {
+            changePopupMeal(-1);
+        }
+        return;
+    }
+
+    let isTyping = document.activeElement.tagName === "INPUT" || document.activeElement.tagName === "TEXTAREA";
+    if (!activePopup && !isTyping) {
+        if (e.key === "ArrowRight" && nextCarousel) {
+            nextCarousel.click();
+        } else if (e.key === "ArrowLeft" && prevCarousel) {
+            prevCarousel.click();
+        }
+    }
+});
+
+
+
+document.addEventListener("DOMContentLoaded", function () {
+    document.querySelectorAll("section .title").forEach(el => {
+        el.classList.add("reveal-up");
+    });
+
+    document.querySelectorAll("#About .box").forEach((el, index) => {
+        el.classList.add("reveal-up");
+        el.style.transitionDelay = `${index * 0.2}s`;
+    });
+
+    let storyPart1 = document.querySelector("#Story .part1");
+    let storyPart2 = document.querySelector("#Story .part2");
+    if (storyPart1) storyPart1.classList.add("reveal-left");
+    if (storyPart2) storyPart2.classList.add("reveal-right");
+
+    let dishPart2 = document.querySelector("#Dishes .part2 .item");
+    if (dishPart2) dishPart2.classList.add("reveal-right");
+
+    document.querySelectorAll("#Chefs .chef").forEach((el, index) => {
+        el.classList.add("reveal-up");
+        el.style.transitionDelay = `${index * 0.2}s`;
+    });
+
+    let contactPattern = document.querySelector("#Contact .pattern");
+    if (contactPattern) contactPattern.classList.add("reveal-up");
+
+    const scrollObserver = new IntersectionObserver((entries, observer) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add("revealed");
+                setTimeout(() => {
+                    entry.target.style.transitionDelay = "0s";
+                }, 1000);
+                observer.unobserve(entry.target); 
+            }
+        });
+    }, {
+        threshold: 0.15 
+    });
+
+    document.querySelectorAll(".reveal-up, .reveal-left, .reveal-right").forEach(el => {
+        scrollObserver.observe(el);
+    });
+});

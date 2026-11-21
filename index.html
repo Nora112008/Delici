@@ -196,7 +196,7 @@
                         <p class="text-light">Lorem Ipsum is simply dummy text of the printingand typesetting industry lorem Ipsum has been the industrys standard dummy text ever since the when an unknown printer took a galley of type and scrambled it to make a type specimen book It has survived not only five centuries, but also the leap into.</p>
                         <p class="mb-0 fw-bold text-light">Book Through Call</p>
                         <a href="tel:+20-102-108-0042" class="main-color mb-3 number">+20-102-108-0042</a>
-                        <button class="btn mainButton mb-5 mb-lg-0">
+                        <button class="btn mainButton mb-5 mb-lg-0" onclick="openPopup('ourStory')">
                             <span class="buttonText">Read More</span>
                         </button>
                     </div>
@@ -434,9 +434,9 @@
                             <span></span>
                         </div>
                     </div>
-                    <form method="get">
+                    <form method="get" novalidate>
                         <div class="d-flex justify-content-end mb-2">
-                            <button type="button" class="reset-btn d-none">
+                            <button type="button" class="reset-btn d-none" onclick="resetContactForm()">
                             <i class="fa-solid fa-rotate-left"></i>
                             </button>
                         </div>
@@ -688,6 +688,10 @@
     </div>
 </div>
 
+<div class="cart-toast text-light d-flex align-items-center gap-2">
+    <i class="fa-solid fa-circle-check main-color fs-5"></i>
+    <span class="toast-message">Added to cart!</span>
+</div>
 <div class="floating-cart-btn center" onclick="openPopup('cartDrawer')">
     <i class="fa-solid fa-cart-shopping fs-5"></i>
     <span class="cart-count">0</span>
@@ -750,7 +754,80 @@
         </button>
     </div>
 </div>
+<div class="popup" data-popup="successContact" onclick="closePopup('successContact')">
+    <div class="popup-box text-light p-4 p-md-5 text-center position-relative" onclick="event.stopPropagation()">
+        <button class="close-popup-btn" onclick="closePopup('successContact')">
+            <i class="fa-regular fa-circle-xmark"></i>
+        </button>
+        
+        <div class="mb-3">
+            <i class="fa-regular fa-circle-check main-color" style="font-size: 60px;"></i>
+        </div>
+        
+        <div class="title mb-3">
+            <h6 class="main-color text-uppercase mb-2" style="letter-spacing: 3px;">MESSAGE SENT</h6>
+            <img src="./images/separator.svg" class="img-fluid m-0" alt="">
+            <h2 class="mt-2">Thank You For Contacting Us!</h2>
+        </div>
+        
+        <p class="text-color mb-4">We have received your message and our team will get back to you shortly.</p>
+        
+        <button type="button" class="btn mainButton" onclick="closePopup('successContact')">
+            <span class="buttonText">Done</span>
+        </button>
+    </div>
+</div>
+<div class="popup" data-popup="ourStory" onclick="closePopup('ourStory')">
+    <div class="popup-box text-light p-4 p-md-5 position-relative" onclick="event.stopPropagation()">
+        
+        <button class="close-popup-btn" onclick="closePopup('ourStory')">
+            <i class="fa-regular fa-circle-xmark"></i>
+        </button>
 
+        <div class="title text-center mb-4">
+            <h6 class="main-color text-uppercase mb-2" style="letter-spacing: 3px;">SINCE 1950</h6>
+            <img src="./images/separator.svg" class="img-fluid m-0" alt="">
+            <h1 class="mt-2">Our Culinary Heritage</h1>
+        </div>
+
+        <div class="row align-items-center g-4 mb-4">
+            <div class="col-md-5">
+                <img src="./images/image-1.jpg" class="img-fluid rounded-4 border border-secondary" alt="Our Story">
+            </div>
+            <div class="col-md-7 text-start">
+                <h4 class="main-color mb-3">A Legacy of Authentic Flavors</h4>
+                <p class="text-color" style="line-height: 1.8;">
+                    Founded over seven decades ago, Delici Restaurant began with a simple passion: bringing families together around unforgettable, handcrafted dishes made from the freshest seasonal ingredients.
+                </p>
+                <p class="text-color mb-0" style="line-height: 1.8;">
+                    Every recipe in our kitchen blends timeless culinary traditions with modern artistry, ensuring every bite tells a story of quality, warmth, and hospitality.
+                </p>
+            </div>
+        </div>
+
+        <div class="row text-center border-top border-bottom border-secondary py-3 mb-4 g-3">
+            <div class="col-4">
+                <h3 class="main-color m-0">75+</h3>
+                <small class="text-color">Years of Excellence</small>
+            </div>
+            <div class="col-4 border-start border-end border-secondary">
+                <h3 class="main-color m-0">120+</h3>
+                <small class="text-color">Signature Dishes</small>
+            </div>
+            <div class="col-4">
+                <h3 class="main-color m-0">100%</h3>
+                <small class="text-color">Fresh Ingredients</small>
+            </div>
+        </div>
+
+        <div class="text-center">
+            <button type="button" class="btn mainButton text-uppercase" onclick="closePopup('ourStory'); selectedMenuSection('BreakFast');">
+                <span class="buttonText">Explore Our Menu</span>
+            </button>
+        </div>
+
+    </div>
+</div>
 
     <script src="./js/bootstrap.js"></script>
     <script src="./js/functions.js"></script>

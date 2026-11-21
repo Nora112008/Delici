@@ -187,15 +187,15 @@ function resetBookingForm() {
 }
 
 function createMealCard(meal, index) {
-    let delay = index * 0.3; 
+    let delay = index * 0.3;
     return `
         <div class="meal row mx-0 align-items-center" data-meal-section="${meal.type}" style="transition-delay: ${delay}s;">
             <div class="col-4 col-lg-3 center p-0">
                 <div class="frame center">
-                    <div class="meal-img" style="background-image: url('images/${meal.images[0]}');"></div>
-                    <div class="layout center fs-4 text-black">
-                        <i class="fa-regular fa-square-plus" onclick="showPopupMeal(${meal.id})"></i>
-                        <i class="fa-solid fa-cart-plus" onclick="addToCart(${meal.id})"></i>
+                    <div class="meal-img" style="background-image: url('images/${meal.images}');"></div>
+                    <div class="layout center fs-4 text-black column-gap-3">
+                        <i class="fa-regular fa-square-plus" onclick="showPopupMeal(${meal.id})" title="Details"></i>
+                        <i class="fa-solid fa-cart-plus" onclick="addToCart(${meal.id})" title="Add to Cart"></i>
                     </div>
                 </div>
             </div>
@@ -212,7 +212,6 @@ function createMealCard(meal, index) {
         </div>
     `;
 }
-
 function renderMenuMeals(mealsList, withAnimation = true) {
     let menuMealsContainer = document.querySelector("#Menu .menu-meals"),
         menuMealWrapper = menuMealsContainer.querySelector(".menu-meal"),
@@ -343,6 +342,20 @@ function changePopupMeal(direction) {
 }
 
 
+function toggleMealInCart(mealId) {
+    let meal = allMenu.find(item => item.id === mealId);
+    if (!meal) return;
+
+    let isInCart = cart.some(item => item.id === mealId);
+
+    if (isInCart) {
+        removeFromCart(mealId);
+        playSound(mouseClickSound);
+        showCartToast(meal.name, false); 
+    } else {
+        addToCart(mealId);
+    }
+}
 function addToCart(mealId) {
     let cartErrorMsg = document.querySelector(".cart-error-msg");
     if (cartErrorMsg) cartErrorMsg.classList.add("d-none");
@@ -365,6 +378,8 @@ function addToCart(mealId) {
     }
 
     updateCartUI();
+    playSound(mouseClickSound);
+    showCartToast(meal.name);
 }
 
 function updateCartQuantity(mealId, change) {
@@ -453,4 +468,92 @@ function checkoutOrder() {
 
     closePopup('cartDrawer');
     openPopup('successOrder');
+}
+
+
+function validateContactInput(input) {
+    let value = input.value.trim(),
+        errorMsg = input.nextElementSibling,
+        message = "";
+
+    if (value === "") {
+        message = "This field is required.";
+    } else {
+        switch (input.name) {
+            case "name":
+                if (!/^[a-zA-Z\u0600-\u06FF\s]{3,}$/.test(value)) {
+                    message = "Please enter a valid name (at least 3 letters).";
+                }
+                break;
+
+            case "email":
+                if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)) {
+                    message = "Please enter a valid email address.";
+                }
+                break;
+
+            case "message":
+                if (value.length < 5) {
+                    message = "Message must be at least 10 characters.";
+                }
+                break;
+        }
+    }
+
+    if (message !== "") {
+        input.classList.add("is-invalid");
+        if (errorMsg) {
+            errorMsg.textContent = message;
+            errorMsg.classList.remove("d-none");
+        }
+        return false;
+    } else {
+        input.classList.remove("is-invalid");
+        if (errorMsg) {
+            errorMsg.textContent = "";
+            errorMsg.classList.add("d-none");
+        }
+        return true;
+    }
+}
+
+function toggleContactResetButton() {
+    let hasInvalid = contactForm.querySelector(".is-invalid") !== null;
+    if (hasInvalid) {
+        contactResetBtn.classList.remove("d-none");
+    } else {
+        contactResetBtn.classList.add("d-none");
+    }
+}
+
+function resetContactForm() {
+    contactForm.reset();
+    contactInputs.forEach(input => {
+        input.classList.remove("is-invalid");
+        let errorMsg = input.nextElementSibling;
+        if (errorMsg) {
+            errorMsg.textContent = "";
+            errorMsg.classList.add("d-none");
+        }
+    });
+    contactResetBtn.classList.add("d-none");
+}
+let toastTimeout;
+
+
+function showCartToast(mealName, isAdded = true) {
+    let toastEl = document.querySelector(".cart-toast");
+    let toastMsg = toastEl.querySelector(".toast-message");
+
+    if (!toastEl || !toastMsg) return;
+
+        toastMsg.innerHTML = `<strong class="main-color">${mealName}</strong> added to cart!`;
+        toastEl.classList.add("show");
+    
+
+
+    clearTimeout(toastTimeout);
+    toastTimeout = setTimeout(() => {
+        toastEl.classList.remove("show");
+    }, 2500);
 }

@@ -52,6 +52,15 @@
     #Dishes .row .part2 .item .content .info p {
         font-size: 14px;
     }
+        #Chefs .container .content .row .chef .item {
+        max-width: 280px;
+    }
+        #Contact .container .pattern {
+        max-width: 300px;
+    }
+        #Contact .container .pattern .contact .details p {
+        font-size: 14px;
+    }
 
     .popup .popup-box {
         max-width: 300px;
@@ -110,6 +119,15 @@
     #Dishes .row .part1 {
         height: 450px;
     }
+        #Chefs .container .content .row .chef .item {
+        max-width: 300px;
+    }
+        #Contact .container .pattern {
+        max-width: 350px;
+    }
+        #Contact .container .pattern .contact .details p {
+        font-size: 15px;
+    }
     .main-button {
         font-size: 13px;
     }
@@ -138,6 +156,12 @@
 #Dishes .row .part1 {
         height: 550px;
     }
+        #Contact .container .pattern {
+        max-width: 400px;
+    }
+        #Contact .container .pattern .contact .details p {
+        font-size: 16px;
+    }
 .main-button {
         font-size: 14px;
         letter-spacing: 2px;
@@ -165,6 +189,16 @@
 }
     #Dishes .row .part2 .item .content .info h2{
         text-wrap: nowrap;
+    }
+        #Chefs .container .content .row .chef .item h2{
+        font-size: 20px;
+    }
+    #Chefs .container .content .row .chef .item .job, 
+    #Chefs .container .content .row .chef .item .details {
+        font-size: 12px;
+    }
+        #Contact .container .pattern {
+        max-width: 450px;
     }
 .popup .popup-box{
     max-width: 600px;
@@ -206,6 +240,15 @@
     }
     #Dishes .row .part2 .item .content .info p {
         font-size: 16px;
+    }
+        #Chefs .container .content .row .chef .item h2 {
+        font-size: 25px;
+    }
+        #Chefs .container .content .row .chef .item .details {
+        font-size: 14px;
+    }
+        #Contact .container .pattern {
+        max-width: 500px;
     }
 }
 

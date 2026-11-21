@@ -565,6 +565,28 @@ textarea{
     transform: rotate(-45deg);
     font-size: 14px;
 }
+
+.cart-toast {
+    position: fixed;
+    bottom: 105px;
+    right: 30px;
+    background-color: var(--bg-first);
+    border: 1px solid var(--main-color);
+    padding: 12px 20px;
+    border-radius: 8px;
+    z-index: 1000;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.6);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(20px);
+    transition: all 0.4s ease;
+}
+
+.cart-toast.show {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
 .floating-cart-btn {
     position: fixed;
     bottom: 30px;
@@ -694,4 +716,89 @@ textarea{
     border: none;
     font-size: 20px;
     cursor: pointer;
+}
+
+#Contact form .box .form-control.is-invalid {
+    border-color: #dc3545;
+}
+
+.popup[data-popup="successContact"] .popup-box {
+    background-color: var(--bg-first);
+    max-width: 450px;
+    margin: auto;
+    border-radius: 5px;
+    border: 1px solid var(--main-color);
+    transform: scale(0.7);
+    opacity: 0;
+    transition: 0.5s ease;
+}
+
+.popup[data-popup="successContact"].active .popup-box {
+    transform: scale(1);
+    opacity: 1;
+}
+
+.popup[data-popup="successContact"] .close-popup-btn {
+    background-color: transparent;
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    color: var(--main-color);
+    border: none;
+    font-size: 20px;
+    cursor: pointer;
+}
+
+.popup[data-popup="ourStory"] .popup-box {
+    background-color: var(--bg-first);
+    max-width: 750px;
+    width: 100%;
+    margin: auto;
+    border-radius: 8px;
+    border: 1px solid var(--main-color);
+    transform: translateY(-150%);
+    opacity: 0;
+    transition: 0.8s ease;
+}
+
+.popup[data-popup="ourStory"].active .popup-box {
+    transform: translateY(0%);
+    opacity: 1;
+}
+
+.popup[data-popup="ourStory"] .close-popup-btn {
+    background-color: transparent;
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    color: var(--main-color);
+    border: none;
+    font-size: 22px;
+    cursor: pointer;
+}
+
+.reveal-up,
+.reveal-left,
+.reveal-right {
+    opacity: 0;
+    transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+}
+
+.reveal-up {
+    transform: translateY(40px);
+}
+
+.reveal-left {
+    transform: translateX(-50px);
+}
+
+.reveal-right {
+    transform: translateX(50px);
+}
+
+.reveal-up.revealed,
+.reveal-left.revealed,
+.reveal-right.revealed {
+    opacity: 1;
+    transform: translate(0, 0);
 }

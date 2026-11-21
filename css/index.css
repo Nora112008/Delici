@@ -581,7 +581,7 @@ nav .nav-burger span:nth-of-type(3){
     overflow: hidden;
     isolation: isolate;
 }
-#chefs .title h6{
+#Chefs .title h6{
     letter-spacing: 2px;
 }
 #Chefs .container .content .row .chef .item {
@@ -712,6 +712,9 @@ nav .nav-burger span:nth-of-type(3){
     font-size: 20px;
     cursor: pointer;
     transition: transform 0.3s, color 0.3s;
+    position: absolute;
+    top: -32px;
+    right: 0;
 }
 #Contact form .box:not(:last-child) {
     margin-bottom: 40px;
@@ -729,6 +732,13 @@ nav .nav-burger span:nth-of-type(3){
 }
 #Contact form .box .alert-msg {
     font-size: 14px;
+    top: 100%; 
+    margin-top: 4px;
+    left: 15px;
+    line-height: 1.2;
+}
+#Contact form .box:not(.row) .alert-msg {
+    left: 0;
 }
 #Contact .footer p a{
     text-decoration: none;
