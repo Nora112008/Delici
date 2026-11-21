@@ -1,0 +1,212 @@
+@media (max-width: 1300px) {
+.mainButton {
+    padding: 8px 14px;
+}
+.mainButton span.buttonText {
+    font-size: 12px;
+}
+#Carousel .my-carousel-inner .my-carousel-item .container .content h2 {
+    font-size: 30px;
+}
+#Carousel .my-carousel-inner .my-carousel-item .container .content p {
+    font-size: 12px;
+}
+#Carousel .popup-booking-table {
+    width: 80px;
+    height: 80px;
+    left: 30px;
+    bottom: 30px;
+}
+#Carousel .popup-booking-table img{
+    width: 30px;
+    margin-bottom: 5px;
+}
+#Carousel .my-indicators {
+    right: 30px;
+    bottom: 30px;
+}
+    #Story .container .row .part2 .item .main-photo img {
+        max-width: 250px;
+    }
+        #Story .container .row .part2 .item .year {
+        top: -30px;
+        right: -15px;
+    }
+        #Story .container .row .part2 .item .year img {
+        max-width: 90px;
+    }
+        #Story .container .row .part2 .item .secondary {
+        width: 150px;
+        bottom: -40px;
+        left: -15px;
+    }
+        #Story .container .row .part2 .item .secondary img:nth-of-type(1) {
+        max-width: 65px;
+    }
+        #Story .container .row .part2 .item .secondary img:nth-of-type(2) {
+        max-width: 150px;
+    }
+        #Dishes .row .part1 {
+        height: 300px;
+    }
+    #Dishes .row .part2 .item .content .info p {
+        font-size: 14px;
+    }
+
+    .popup .popup-box {
+        max-width: 300px;
+        margin: 20px auto;
+        padding: 30px 20px;
+    }
+    .popup.active .popup-box {
+    transform: translateY(22%);
+    opacity: 1;
+    }
+    .mainButton {
+        font-size: 12px;
+        padding: 10px 20px;
+        letter-spacing: 1px;
+    }
+.popup[data-popup="bookingTable"] .popup-box {
+    margin: auto;
+}
+
+.popup[data-popup="sideNav"] .box {
+    margin: auto;
+}
+
+}
+@media (min-width: 371px) and (max-width: 1300px) {
+    #Carousel .my-carousel-inner .my-carousel-item .container .content h2 {
+    font-size: 40px;
+}
+#Carousel .my-carousel-inner .my-carousel-item .container .content p {
+    font-size: 14px;
+}
+#Story .part1 p:nth-of-type(1){
+    font-size: 14px;
+    width: 90%;
+}
+    #Story .container .row .part2 .item .main-photo img {
+        max-width: 280px;
+    }
+    #Story .container .row .part2 .item .year {
+        right: -30px;
+    }
+        #Story .container .row .part2 .item .year img {
+        max-width: 100px;
+    }
+    #Story .container .row .part2 .item .secondary {
+        width: 170px;
+        bottom: -40px;
+        left: -30px;
+    }
+    #Story .container .row .part2 .item .secondary img:nth-of-type(1) {
+        max-width: 70px;
+    }
+        #Story .container .row .part2 .item .secondary img:nth-of-type(2) {
+        max-width: 170px;
+    }
+    #Dishes .row .part1 {
+        height: 450px;
+    }
+    .main-button {
+        font-size: 13px;
+    }
+    .popup .popup-box {
+        max-width: 350px;
+    }
+    .popup[data-popup="sideNav"] .box {
+    margin: 0px;
+}
+}
+
+@media (min-width: 577px) and (max-width: 1300px) {
+    .mainButton span.buttonText {
+    font-size: 15px;
+}
+    #Carousel .my-carousel-inner .my-carousel-item .container .content h2 {
+    font-size: 50px;
+}
+#Carousel .my-carousel-inner .my-carousel-item .container .content p {
+    font-size: 16px;
+}
+#Story .part1 p:nth-of-type(1){
+    font-size: 14px;
+    width: 85%;
+}
+#Dishes .row .part1 {
+        height: 550px;
+    }
+.main-button {
+        font-size: 14px;
+        letter-spacing: 2px;
+    }
+.popup .popup-box{
+    max-width: 450px;
+        margin: 30px auto;
+        padding: 30px;
+}
+.popup[data-popup="bookingTable"] .popup-box {
+    max-width: 450px;
+}
+}
+
+@media (min-width: 769px) and (max-width: 1300px) {
+    #Carousel .my-carousel-inner .my-carousel-item .container .content h2 {
+    font-size: 70px;
+}
+#Story .part1 p:nth-of-type(1){
+    font-size: 14px;
+    width: 90%;
+}
+#Story .container .row .part2{
+    margin: auto;
+}
+    #Dishes .row .part2 .item .content .info h2{
+        text-wrap: nowrap;
+    }
+.popup .popup-box{
+    max-width: 600px;
+}
+.popup.active .popup-box {
+    transform: translateY(10%);
+    opacity: 1;
+    }
+    .popup[data-popup="bookingTable"] .popup-box {
+    max-width: 600px;
+}
+}
+
+@media (min-width: 992px) and (max-width: 1300px) {
+    #Story .part1 p:nth-of-type(1){
+    font-size: 14px;
+    width: 100%;
+}
+    #Story .container .row .part2 .item .main-photo img {
+        max-width: 360px;
+    }
+        #Story .container .row .part2 .item .year {
+        top: -40px;
+        right: -30px;
+    }
+        #Story .container .row .part2 .item .secondary {
+        width: 220px;
+        bottom: -40px;
+        left: -40px;
+    }
+        #Story .container .row .part2 .item .secondary img:nth-of-type(1) {
+        max-width: 90px;
+    }
+        #Story .container .row .part2 .item .secondary img:nth-of-type(2) {
+        max-width: 220px;
+    }
+    #Dishes .row .part1 {
+        height: 600px;
+    }
+    #Dishes .row .part2 .item .content .info p {
+        font-size: 16px;
+    }
+}
+
+@media (min-width: 1181px) and (max-width: 1300px) {}
