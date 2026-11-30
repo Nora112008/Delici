@@ -109,6 +109,30 @@ function selectSideNavLink(clickedLink) {
         }
     }
 }
+function isRealisticName(name) {
+    let isEnglish = /^[a-zA-Z\s]{3,40}$/.test(name);
+    let isArabic = /^[\u0600-\u06FF\s]{3,40}$/.test(name);
+    if (!isEnglish && !isArabic) return false;
+
+    if (/(.)\1{2,}/i.test(name)) return false;
+
+    let keyboardMashes = ["asdf", "sdfg", "dfgh", "fghj", "ghjk", "hjkl", "qwer", "wert", "erty", "rtyu", "tyui", "yuio", "uiop", "zxcv", "xcvb", "cvbn", "vbnm"];
+    let lowerName = name.toLowerCase();
+    for (let mash of keyboardMashes) {
+        if (lowerName.includes(mash)) return false;
+    }
+
+    let words = name.trim().split(/\s+/);
+    for (let word of words) {
+        if (word.length < 2 || word.length > 15) return false;
+
+        if (isEnglish && !/[aeiouy]/i.test(word)) {
+            return false;
+        }
+    }
+
+    return true; 
+}
 function validateInput(input) {
     let value = input.value.trim(),
     errorMsg = input.nextElementSibling,
