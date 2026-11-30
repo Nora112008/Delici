@@ -29,11 +29,4 @@ A modern, responsive, and SEO-optimized website for **Delici Restaurant**, desig
 
 ---
 
-
-## 👩‍💻 Author
-
-- **Nora** — [GitHub Profile](https://github.com)
-
----
-
 ⭐ *If you like this project, feel free to give it a star on GitHub!*
