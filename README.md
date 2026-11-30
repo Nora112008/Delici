@@ -29,27 +29,6 @@ A modern, responsive, and SEO-optimized website for **Delici Restaurant**, desig
 
 ---
 
-## 📂 Project Structure
-
-```text
-Delici/
-├── css/
-│   ├── all.min.css
-│   ├── bootstrap.css
-│   ├── fonts.css
-│   ├── global.css
-│   ├── index.css
-│   ├── index.responsive.css
-│   └── keyframes.css
-├── js/
-│   └── index.js
-├── images/
-│   └── logo.png
-├── index.html
-├── robots.txt
-├── sitemap.xml
-└── README.md
-```
 
 ## 👩‍💻 Author
 
